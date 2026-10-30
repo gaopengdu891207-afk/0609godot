@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://dn8so43bh73oo"]
+
+[ext_resource type="Script" uid="uid://cuole7507qsx3" path="res://scenes/界面/暂停菜单.gd" id="1_0jwp0"]
+
+[node name="暂停菜单" type="Control" unique_id=1600369082]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0jwp0")
+
+[node name="背景" type="ColorRect" parent="." unique_id=918530915]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.7294118, 0.7529412, 0.78039217, 0.5411765)
+
+[node name="暂停标题" type="Label" parent="." unique_id=2111449205]
+layout_mode = 0
+offset_left = 930.0
+offset_top = 294.0
+offset_right = 1474.0
+offset_bottom = 487.0
+theme_override_font_sizes/font_size = 136
+text = "暂停菜单"
+horizontal_alignment = 1
+
+[node name="暂停列表" type="VBoxContainer" parent="." unique_id=1192531820]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -44.0
+offset_top = -82.0
+offset_right = 44.0
+offset_bottom = 82.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="继续游戏" type="Button" parent="暂停列表" unique_id=195661944]
+layout_mode = 2
+theme_override_font_sizes/font_size = 72
+text = "继续游戏"
+
+[node name="返回主菜单" type="Button" parent="暂停列表" unique_id=1600360306]
+layout_mode = 2
+theme_override_font_sizes/font_size = 72
+text = "返回主菜单"
+
+[node name="退出游戏" type="Button" parent="暂停列表" unique_id=231625959]
+layout_mode = 2
+theme_override_font_sizes/font_size = 72
+text = "退出游戏"

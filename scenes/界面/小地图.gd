@@ -5,14 +5,17 @@ const 雷达直径 := 300.0          # 雷达圆大小（像素）
 const 地图中心世界坐标 := Vector3(0, 0, 0)  # Blender 相机对准的世界点
 
 @onready var 底图: TextureRect = %底图
-@onready var 玩家: CharacterBody3D = $"../../玩家"
-@onready var 敌人管理器: Node3D = %敌人管理器
-
+@onready var 敌人: Node3D 
+var 玩家: CharacterBody3D
 var 比例: float
+
+
+func 设置对象(新玩家: CharacterBody3D,新敌人: Node3D ) -> void:
+	玩家 = 新玩家
+	敌人 = 新敌人
 
 func _ready() -> void:
 	比例 = 底图.size.x / 世界宽度
-	
 
 func _process(_delta: float) -> void:
 	#if not is_instance_valid(玩家):
@@ -38,6 +41,8 @@ func _process(_delta: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
+	if not is_instance_valid(玩家) or not is_instance_valid(敌人):
+		return
 	var 圆心: Vector2 = Vector2(雷达直径 / 2.0, 雷达直径 / 2.0)
 
 	# 底盘 绘制雷达底盘及轮廓
@@ -53,7 +58,7 @@ func _draw() -> void:
 	draw_colored_polygon(箭头, Color(0.3, 1, 0.3))
 
 	# 敌人红点，敌人相对玩家位置，对应敌人标记在相对圆心的位置
-	for e in 敌人管理器.活跃敌人: 
+	for e in 敌人.活跃敌人: 
 		var 敌偏移: Vector3 = e.global_position - 玩家.global_position
 		var 像素: Vector2 = Vector2(敌偏移.x, 敌偏移.z) * 比例
 		像素 = 像素.rotated(玩家.global_rotation.y)

@@ -11,14 +11,20 @@ config_version=5
 [application]
 
 config/name="9月Godot"
-run/main_scene="uid://dgywrjoyhdl3m"
+run/main_scene="uid://414gtc4q7g7w"
 config/features=PackedStringArray("4.8", "Forward Plus")
-config/icon="res://icon.svg"
+
+[autoload]
+
+"文件"="*uid://b1oybu1u7fx6r"
+UI="*uid://4bnn2opb8ky3"
+"流程"="*uid://dwxi1hhx50mbr"
 
 [display]
 
 window/size/viewport_width=2400
 window/size/viewport_height=1500
+window/size/transparent=true
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
@@ -66,6 +72,21 @@ jump={
 "location": 0,
 "echo": false,
 "script": null
+), Object(InputEventJoypadMotion,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"axis": 4,
+"axis_value": 1.0,
+"script": null
+), Object(InputEventJoypadButton,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"button_index": 9,
+"pressure": 0.0,
+"pressed": true,
+"script": null
 )]
 }
 move_left={
@@ -86,6 +107,13 @@ move_left={
 "unicode": 97,
 "location": 0,
 "echo": false,
+"script": null
+), Object(InputEventJoypadMotion,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"axis": 0,
+"axis_value": -1.0,
 "script": null
 )]
 }
@@ -108,6 +136,13 @@ move_right={
 "location": 0,
 "echo": false,
 "script": null
+), Object(InputEventJoypadMotion,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"axis": 0,
+"axis_value": 1.0,
+"script": null
 )]
 }
 move_forward={
@@ -128,6 +163,13 @@ move_forward={
 "unicode": 119,
 "location": 0,
 "echo": false,
+"script": null
+), Object(InputEventJoypadMotion,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"axis": 1,
+"axis_value": -1.0,
 "script": null
 )]
 }
@@ -150,89 +192,12 @@ move_backward={
 "location": 0,
 "echo": false,
 "script": null
-)]
-}
-"瞄准"={
-"deadzone": 0.2,
-"events": [Object(InputEventKey,
+), Object(InputEventJoypadMotion,
 "resource_local_to_scene": false,
 "resource_name": "",
 "device": -1,
-"window_id": 0,
-"alt_pressed": false,
-"shift_pressed": false,
-"ctrl_pressed": false,
-"meta_pressed": false,
-"pressed": false,
-"keycode": 0,
-"physical_keycode": 81,
-"key_label": 0,
-"unicode": 113,
-"location": 0,
-"echo": false,
-"script": null
-)]
-}
-"装备武器"={
-"deadzone": 0.2,
-"events": [Object(InputEventKey,
-"resource_local_to_scene": false,
-"resource_name": "",
-"device": -1,
-"window_id": 0,
-"alt_pressed": false,
-"shift_pressed": false,
-"ctrl_pressed": false,
-"meta_pressed": false,
-"pressed": false,
-"keycode": 0,
-"physical_keycode": 66,
-"key_label": 0,
-"unicode": 98,
-"location": 0,
-"echo": false,
-"script": null
-)]
-}
-"解除武器"={
-"deadzone": 0.2,
-"events": [Object(InputEventKey,
-"resource_local_to_scene": false,
-"resource_name": "",
-"device": -1,
-"window_id": 0,
-"alt_pressed": false,
-"shift_pressed": false,
-"ctrl_pressed": false,
-"meta_pressed": false,
-"pressed": false,
-"keycode": 0,
-"physical_keycode": 71,
-"key_label": 0,
-"unicode": 103,
-"location": 0,
-"echo": false,
-"script": null
-)]
-}
-"切换视角"={
-"deadzone": 0.2,
-"events": [Object(InputEventKey,
-"resource_local_to_scene": false,
-"resource_name": "",
-"device": -1,
-"window_id": 0,
-"alt_pressed": false,
-"shift_pressed": false,
-"ctrl_pressed": false,
-"meta_pressed": false,
-"pressed": false,
-"keycode": 0,
-"physical_keycode": 4194306,
-"key_label": 0,
-"unicode": 0,
-"location": 0,
-"echo": false,
+"axis": 1,
+"axis_value": 1.0,
 "script": null
 )]
 }
@@ -255,6 +220,27 @@ move_backward={
 "canceled": false,
 "pressed": true,
 "double_click": false,
+"script": null
+)]
+}
+"暂停"={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 80,
+"key_label": 0,
+"unicode": 112,
+"location": 0,
+"echo": false,
 "script": null
 )]
 }

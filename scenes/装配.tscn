@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://414gtc4q7g7w"]
+
+[ext_resource type="Script" uid="uid://8pt5mfxbyod2" path="res://scenes/装配.gd" id="1_1ou76"]
+
+[node name="装配" type="Node3D" unique_id=1044780917]
+script = ExtResource("1_1ou76")

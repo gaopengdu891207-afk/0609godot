@@ -1,27 +1,26 @@
 extends CharacterBody3D
 
-@onready var 角色: Node3D = $角色
-@onready var 武器: Node3D = %武器
-@onready var animation_tree: AnimationTree = $角色/AnimationTree
-@onready var 手臂: MeshInstance3D = $角色/骨_身体/Skeleton3D/手臂
+# 全局属性
+@export var 最大生命值: int = 100
+var 当前生命值: int = 100
 @onready var 命中标记: MeshInstance3D = %命中标记
 @onready var fp视角: Camera3D = %FP视角
-@onready var 敌人管理器: Node3D = %敌人管理器
-@onready var 血条界面: 血条管理 = %血条界面
-
 @export var 鼠标灵敏度 := 0.002
 @export var 移动速度 := 8.0
 
-@export var 最大生命值: int = 100
-var 当前生命值: int = 100
-
+# 局部属性
 var 已死亡: bool = false
+var 敌人管理器: Node3D
 
+## =======================对外接口===============================
+func 设置对象(新敌人管理器: Node3D):
+	敌人管理器 = 新敌人管理器
+
+## =======================生命周期===============================
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	
 	当前生命值 = 最大生命值
-	血条界面.更新玩家血量(当前生命值, 最大生命值)
 
 func _input(event: InputEvent) -> void:
 	#鼠标输入向量转为视角旋转值
@@ -52,6 +51,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("射击"):
 		射线扫描()
 
+## ==========================内部逻辑===============================
 func 射线扫描():
 	# 建立射线查询参数，并排除本身物理体
 	var 射线查询参数: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(fp视角.global_position, fp视角.global_position - fp视角.global_basis.z * 100,  0xFFFFFFF, [self]) 
@@ -60,17 +60,14 @@ func 射线扫描():
 		命中标记.global_position = 相交字典["position"] + 相交字典["normal"] * 0.02
 		命中标记.visible = true
 		if 相交字典["collider"] is CharacterBody3D:
-			敌人管理器.敌人受到伤害(相交字典["collider"] , 20)
+			敌人管理器.敌人受伤(相交字典["collider"] , 20)
 
 func 受到伤害(伤害值: int):
 	if 已死亡:
 		return
 	
 	当前生命值 = max(当前生命值 - 伤害值, 0)
-	血条界面.更新玩家血量(当前生命值, 最大生命值)
 	
 	if 当前生命值 == 0:
-		#queue_free()
 		已死亡 = true
-		血条界面.显示结果("失败")
-		print("玩家死亡")
+		UI.get_node("弹出层").显示游戏结果("失败")

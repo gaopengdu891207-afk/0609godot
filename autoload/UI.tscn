@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://4bnn2opb8ky3"]
+
+[ext_resource type="Script" uid="uid://dscnr4lkec4b5" path="res://scenes/界面/弹出层.gd" id="8_i0kev"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cu4uf"]
+
+[node name="UI" type="Node2D" unique_id=368750063]
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=222177944]
+unique_name_in_owner = true
+follow_viewport_enabled = true
+
+[node name="弹出层" type="CanvasLayer" parent="." unique_id=886964717]
+layer = 3
+follow_viewport_enabled = true
+script = ExtResource("8_i0kev")
+
+[node name="失败or成功" type="Label" parent="弹出层" unique_id=1051449068]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -605.0
+offset_top = -335.0
+offset_right = 605.0
+offset_bottom = 335.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.87058824, 0.34901962, 0.21568628, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 240
+theme_override_styles/focus = SubResource("StyleBoxEmpty_cu4uf")
+text = "失败or成功
+"
+horizontal_alignment = 1
+
+[node name="系统层" type="CanvasLayer" parent="." unique_id=207665834]
+layer = 2
