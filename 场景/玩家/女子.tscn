@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b1ut1cuggnar6"]
+
+[ext_resource type="PackedScene" uid="uid://ba5c4hdqwsk8h" path="res://源文件/模型/角色.glb" id="1_52yup"]
+
+[node name="女子" unique_id=1850837183 instance=ExtResource("1_52yup")]
+
+[node name="身体" parent="骨_身体/Skeleton3D" parent_id_path=PackedInt32Array(754788427) index="1" unique_id=33628411]
+layers = 8

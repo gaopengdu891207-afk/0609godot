@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bc4kc0cvdba85"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1vjo0"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_u2adv"]
+sky_material = SubResource("ProceduralSkyMaterial_1vjo0")
+
+[sub_resource type="Environment" id="Environment_b7mfk"]
+background_mode = 2
+sky = SubResource("Sky_u2adv")
+glow_enabled = true
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_nyasp"]
+
+[node name="地图2" type="Node3D" unique_id=735266924]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1699697979]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=453997207]
+environment = SubResource("Environment_b7mfk")
+camera_attributes = SubResource("CameraAttributesPractical_nyasp")

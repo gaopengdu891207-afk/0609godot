@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://b7o2b72n8l1qw"]
+
+[ext_resource type="PackedScene" path="res://源文件/模型/手臂模型.glb" id="1_yl2u2"]
+[ext_resource type="PackedScene" uid="uid://n55jpxxi7w01" path="res://场景/模型库/武器/枪械1.tscn" id="2_vd8fl"]
+
+[node name="手臂模型" unique_id=790821649 instance=ExtResource("1_yl2u2")]
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="持枪手臂/Skeleton3D" parent_id_path=PackedInt32Array(242687184) index="1" unique_id=1296175498]
+bone_name = "手腕.R"
+bone_idx = 25
+
+[node name="枪械1" parent="持枪手臂/Skeleton3D/BoneAttachment3D" index="0" unique_id=1875753085 instance=ExtResource("2_vd8fl")]
+transform = Transform3D(0.99999994, 0, 0, 0, -0.052335933, -0.99862945, 0, 0.9986294, -0.052335937, -0.02751314, 0.07136996, 0.026775338)

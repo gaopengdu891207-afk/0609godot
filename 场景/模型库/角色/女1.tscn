@@ -1,0 +1,240 @@
+[gd_scene format=3 uid="uid://smsqqaoojq4w"]
+
+[ext_resource type="PackedScene" path="res://源文件/模型/角色.glb" id="1_px3wo"]
+[ext_resource type="PackedScene" uid="uid://n55jpxxi7w01" path="res://场景/模型库/武器/枪械1.tscn" id="2_ehb84"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_l3o3f"]
+radius = 0.09
+height = 0.239
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_t6ali"]
+radius = 0.05
+height = 0.207
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l3o3f"]
+size = Vector3(0.22, 0.261, 0.122)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dscxv"]
+radius = 0.04
+height = 0.37
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3wm2e"]
+radius = 0.032
+height = 0.352
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_grcde"]
+radius = 0.084
+height = 0.457
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_f0awp"]
+radius = 0.061
+height = 0.496
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4v0ac"]
+radius = 0.035
+height = 0.346
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pneeh"]
+radius = 0.029
+height = 0.278
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_u61nw"]
+radius = 0.058
+height = 0.517
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vyqw0"]
+radius = 0.044
+height = 0.46
+
+[node name="女1" unique_id=242229492 instance=ExtResource("1_px3wo")]
+
+[node name="命中体" type="Node3D" parent="骨_身体" parent_id_path=PackedInt32Array(18416334) index="1" unique_id=1030916092]
+
+[node name="头" type="BoneAttachment3D" parent="骨_身体/命中体" index="0" unique_id=713468193]
+bone_name = "头"
+bone_idx = 57
+use_external_skeleton = true
+external_skeleton = NodePath("../../Skeleton3D")
+
+[node name="头" type="Area3D" parent="骨_身体/命中体/头" index="0" unique_id=332553669]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="骨_身体/命中体/头/头" index="0" unique_id=10897564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.077, 0)
+shape = SubResource("CapsuleShape3D_l3o3f")
+
+[node name="脖子" type="BoneAttachment3D" parent="骨_身体/命中体" index="1" unique_id=1110770059]
+bone_name = "脖子"
+bone_idx = 56
+use_external_skeleton = true
+external_skeleton = NodePath("../../Skeleton3D")
+
+[node name="脖子" type="Area3D" parent="骨_身体/命中体/脖子" index="0" unique_id=1902362130]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="骨_身体/命中体/脖子/脖子" index="0" unique_id=1923589536]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.052, 0)
+shape = SubResource("CapsuleShape3D_t6ali")
+
+[node name="胸" type="BoneAttachment3D" parent="骨_身体/命中体" index="2" unique_id=1265296367]
+bone_name = "胸"
+bone_idx = 11
+use_external_skeleton = true
+external_skeleton = NodePath("../../Skeleton3D")
+
+[node name="胸" type="Area3D" parent="骨_身体/命中体/胸" index="0" unique_id=743183337]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="骨_身体/命中体/胸/胸" index="0" unique_id=1018002212]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.062, 0)
+shape = SubResource("BoxShape3D_l3o3f")
+
+[node name="胯" type="BoneAttachment3D" parent="骨_身体/命中体" index="3" unique_id=1431383358]
+bone_name = "胯"
+bone_idx = 0
+use_external_skeleton = true
+external_skeleton = NodePath("../../Skeleton3D")
+
+[node name="胯" type="Area3D" parent="骨_身体/命中体/胯" index="0" unique_id=1935411760]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="骨_身体/命中体/胯/胯" index="0" unique_id=2106600356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.118, 0)
+shape = SubResource("BoxShape3D_l3o3f")
+
+[node name="大臂_L" type="BoneAttachment3D" parent="骨_身体/命中体" index="4" unique_id=372053681]
+bone_name = "大臂.L"
+bone_idx = 13
+use_external_skeleton = true
+external_skeleton = NodePath("../../Skeleton3D")
+
+[node name="大臂_L" type="Area3D" parent="骨_身体/命中体/大臂_L" index="0" unique_id=2133577814]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="骨_身体/命中体/大臂_L/大臂_L" index="0" unique_id=1330506204]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.109, 0)
+shape = SubResource("CapsuleShape3D_dscxv")
+
+[node name="小臂_L" type="BoneAttachment3D" parent="骨_身体/命中体" index="5" unique_id=1200529889]
+bone_name = "小臂.L"
+bone_idx = 14
+use_external_skeleton = true
+external_skeleton = NodePath("../../Skeleton3D")
+
+[node name="小臂_L" type="Area3D" parent="骨_身体/命中体/小臂_L" index="0" unique_id=511975796]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="骨_身体/命中体/小臂_L/小臂_L" index="0" unique_id=782041080]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.148, 0)
+shape = SubResource("CapsuleShape3D_3wm2e")
+
+[node name="大腿_L" type="BoneAttachment3D" parent="骨_身体/命中体" index="6" unique_id=204251255]
+bone_name = "大腿.L"
+bone_idx = 1
+use_external_skeleton = true
+external_skeleton = NodePath("../../Skeleton3D")
+
+[node name="大腿_L" type="Area3D" parent="骨_身体/命中体/大腿_L" index="0" unique_id=1168466976]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="骨_身体/命中体/大腿_L/大腿_L" index="0" unique_id=1768495208]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.137, 0)
+shape = SubResource("CapsuleShape3D_grcde")
+
+[node name="小腿_L" type="BoneAttachment3D" parent="骨_身体/命中体" index="7" unique_id=443926206]
+bone_name = "小腿.L"
+bone_idx = 2
+use_external_skeleton = true
+external_skeleton = NodePath("../../Skeleton3D")
+
+[node name="小腿_L" type="Area3D" parent="骨_身体/命中体/小腿_L" index="0" unique_id=1279221865]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="骨_身体/命中体/小腿_L/小腿_L" index="0" unique_id=1823888663]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.001, 0.184, 0)
+shape = SubResource("CapsuleShape3D_f0awp")
+
+[node name="大臂_R" type="BoneAttachment3D" parent="骨_身体/命中体" index="8" unique_id=182889150]
+bone_name = "大臂.R"
+bone_idx = 35
+use_external_skeleton = true
+external_skeleton = NodePath("../../Skeleton3D")
+
+[node name="大臂_R" type="Area3D" parent="骨_身体/命中体/大臂_R" index="0" unique_id=467579533]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="骨_身体/命中体/大臂_R/大臂_R" index="0" unique_id=1984285630]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.123, 0)
+shape = SubResource("CapsuleShape3D_4v0ac")
+
+[node name="小臂_R" type="BoneAttachment3D" parent="骨_身体/命中体" index="9" unique_id=400346894]
+bone_name = "小臂.R"
+bone_idx = 36
+use_external_skeleton = true
+external_skeleton = NodePath("../../Skeleton3D")
+
+[node name="小臂_R" type="Area3D" parent="骨_身体/命中体/小臂_R" index="0" unique_id=1108934897]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="骨_身体/命中体/小臂_R/小臂_R" index="0" unique_id=279017686]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.116, 0)
+shape = SubResource("CapsuleShape3D_pneeh")
+
+[node name="大腿_R" type="BoneAttachment3D" parent="骨_身体/命中体" index="10" unique_id=1944141456]
+bone_name = "大腿.R"
+bone_idx = 5
+use_external_skeleton = true
+external_skeleton = NodePath("../../Skeleton3D")
+
+[node name="大腿_R" type="Area3D" parent="骨_身体/命中体/大腿_R" index="0" unique_id=752841463]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="骨_身体/命中体/大腿_R/大腿_R" index="0" unique_id=1192897041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
+shape = SubResource("CapsuleShape3D_u61nw")
+
+[node name="小腿_R" type="BoneAttachment3D" parent="骨_身体/命中体" index="11" unique_id=1026582815]
+bone_name = "小腿.R"
+bone_idx = 6
+use_external_skeleton = true
+external_skeleton = NodePath("../../Skeleton3D")
+
+[node name="小腿_R" type="Area3D" parent="骨_身体/命中体/小腿_R" index="0" unique_id=147262227]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="骨_身体/命中体/小腿_R/小腿_R" index="0" unique_id=940042347]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.166, 0)
+shape = SubResource("CapsuleShape3D_vyqw0")
+
+[node name="武器" type="BoneAttachment3D" parent="骨_身体" parent_id_path=PackedInt32Array(18416334) index="2" unique_id=101324837]
+bone_name = "手腕.R"
+bone_idx = 37
+use_external_skeleton = true
+external_skeleton = NodePath("../Skeleton3D")
+
+[node name="枪械1" parent="骨_身体/武器" index="0" unique_id=1875753085 instance=ExtResource("2_ehb84")]
+transform = Transform3D(1.0000001, 0, 0, 0, -0.08715577, -0.9961947, 0, 0.9961947, -0.08715577, -0.037921723, 0.07359495, 0.019486826)

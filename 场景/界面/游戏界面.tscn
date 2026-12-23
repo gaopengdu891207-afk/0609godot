@@ -1,0 +1,161 @@
+[gd_scene format=3 uid="uid://cy1xpo2rvl3oi"]
+
+[ext_resource type="Script" uid="uid://me0qmaljdsdu" path="res://场景/界面/准心.gd" id="1_od1wx"]
+[ext_resource type="Script" uid="uid://e03x8hglyfea" path="res://场景/界面/小地图.gd" id="2_20mor"]
+[ext_resource type="Shader" uid="uid://kwthm7oet4ua" path="res://场景/界面/底图裁切.gdshader" id="3_7gds6"]
+[ext_resource type="Texture2D" uid="uid://qu2ga7asl81n" path="res://源文件/图像/俯视地图.png" id="4_dia2d"]
+[ext_resource type="Script" uid="uid://ba883goqkbdc8" path="res://场景/界面/玩家血条.gd" id="5_ys4tm"]
+[ext_resource type="Script" uid="uid://b81qviuna75p3" path="res://场景/界面/敌人血条.gd" id="6_8y6nj"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y6xy7"]
+shader = ExtResource("3_7gds6")
+shader_parameter/center_pixel = Vector2(480, 270)
+shader_parameter/radius_pixel = 150.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qnvvj"]
+bg_color = Color(0.54592466, 0.6417868, 0.38813043, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uu2ev"]
+bg_color = Color(0.6, 0, 0, 1)
+
+[node name="Control" type="Control" unique_id=55861582]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="武器显示" type="TextureRect" parent="." unique_id=1284927894]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="玩家准心" type="Control" parent="." unique_id=1287704611]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_od1wx")
+
+[node name="上" type="ColorRect" parent="玩家准心" unique_id=653420306]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="下" type="ColorRect" parent="玩家准心" unique_id=315681967]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="左" type="ColorRect" parent="玩家准心" unique_id=1839875362]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="右" type="ColorRect" parent="玩家准心" unique_id=655604883]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="小地图" type="Control" parent="." unique_id=813989801]
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("2_20mor")
+
+[node name="底图" type="TextureRect" parent="小地图" unique_id=1290047627]
+unique_name_in_owner = true
+z_index = -1
+material = SubResource("ShaderMaterial_y6xy7")
+layout_mode = 0
+offset_right = 960.0
+offset_bottom = 540.0
+mouse_filter = 2
+texture = ExtResource("4_dia2d")
+
+[node name="玩家血条" type="Control" parent="." unique_id=2057902741]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -47.0
+offset_right = -1.0
+offset_bottom = -47.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_ys4tm")
+
+[node name="玩家血量表" type="ProgressBar" parent="玩家血条" unique_id=283340471]
+custom_minimum_size = Vector2(500, 5)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -27.0
+offset_right = 600.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.8980392, 0.9843137, 0.1254902, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/fill = SubResource("StyleBoxFlat_qnvvj")
+
+[node name="玩家血量比" type="Label" parent="玩家血条" unique_id=675917362]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 600.0
+offset_top = -23.0
+offset_right = 670.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.83137256, 0, 0.28235295, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+
+[node name="敌人血条" type="Control" parent="." unique_id=568440399]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("6_8y6nj")
+
+[node name="敌人血量表" type="ProgressBar" parent="敌人血条" unique_id=602916651]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -75.0
+offset_top = -7.5
+offset_right = 75.0
+offset_bottom = 7.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_styles/fill = SubResource("StyleBoxFlat_uu2ev")
+show_percentage = false

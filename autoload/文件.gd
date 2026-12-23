@@ -1,28 +1,35 @@
 extends Node
 
-const 文件注册表 := {
-	"主菜单":   "res://scenes/界面/主菜单.tscn",
-	"暂停菜单": "res://scenes/界面/暂停菜单.tscn",
-	"装配":     "res://scenes/装配.tscn",
-	"地图1":    "res://scenes/地图/地图1.tscn",
-	"地图2":    "res://scenes/地图/地图2.tscn",
-	"玩家":     "res://scenes/玩家/玩家.tscn",
-	"敌人管理器":  "res://scenes/敌人/敌人管理器.tscn",
-	"敌_甲":    "res://scenes/敌人/敌_甲.tscn",
-	"敌_已":    "res://scenes/敌人/敌_已.tscn",
-	"游戏界面":  "res://scenes/界面/游戏界面.tscn",
+## 文件加载器，设为全局自动加载，处理所有文件的操作，比如文件
+
+
+const 文件注册表: Dictionary[String,String]= {
+	"主菜单":   "uid://b6qhbp7n2pbtr", # 主菜单
+	"暂停菜单": "uid://dn8so43bh73oo", # 暂停菜单
+	"装配":     "uid://414gtc4q7g7w",
+	"地图1":    "uid://b33n1nsea2g1k",
+	"地图2":    "uid://bc4kc0cvdba85",
+	"玩家":     "uid://sqyrsnq1kku5",
+	"手臂挂点": "uid://b7o2b72n8l1qw",
+	"敌人管理器":  "uid://chv4micwtyhvu",
+	"敌_甲":    "uid://660rfm8ghd6s",
+	"敌_已":    "uid://cq2bwovws1lwk",
+	"游戏界面":  "uid://cy1xpo2rvl3oi",
 }
 
 var 实例: Dictionary = {}    # 键名 → 已挂载的 Node（追踪所有被 instantiate + add_child 的场景）
 
 
+# 加载：把文件加载入内存
 func 加载(键名: String) -> Resource:
 	var 资源: Resource = load(文件注册表.get(键名))
 	return 资源
 
+# 地址：返回注册表里的文件真实地址
 func 地址(键名: String) -> String:
 	return 文件注册表.get(键名)
 
+# 挂载：把文件加入场景树
 func 挂载(键名: String, 父节点: Node) -> Node:
 	if 实例.has(键名):
 		卸载(键名)

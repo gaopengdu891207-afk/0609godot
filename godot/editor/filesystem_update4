@@ -1,0 +1,4 @@
+res://scenes/界面/游戏界面.tscn
+res://场景/界面/游戏界面.tscn
+res://autoload/文件.gd
+res://场景/玩家/玩家.gd

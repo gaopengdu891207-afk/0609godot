@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://4bnn2opb8ky3"]
 
-[ext_resource type="Script" uid="uid://dscnr4lkec4b5" path="res://scenes/界面/弹出层.gd" id="8_i0kev"]
+[ext_resource type="Script" uid="uid://dscnr4lkec4b5" path="res://场景/界面/弹出层.gd" id="8_i0kev"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cu4uf"]
 

@@ -12,6 +12,7 @@ config_version=5
 
 config/name="9月Godot"
 run/main_scene="uid://414gtc4q7g7w"
+config/use_custom_user_dir=true
 config/features=PackedStringArray("4.8", "Forward Plus")
 
 [autoload]
@@ -20,11 +21,15 @@ config/features=PackedStringArray("4.8", "Forward Plus")
 UI="*uid://4bnn2opb8ky3"
 "流程"="*uid://dwxi1hhx50mbr"
 
+[debug]
+
+settings/stdout/print_fps=true
+
 [display]
 
-window/size/viewport_width=2400
-window/size/viewport_height=1500
-window/size/transparent=true
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/sharp_corners=true
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
@@ -36,6 +41,15 @@ version_control/autoload_on_startup=true
 [editor_plugins]
 
 enabled=PackedStringArray()
+
+[file_customization]
+
+folder_colors={
+"res://addons/": "gray",
+"res://autoload/": "pink",
+"res://场景/": "green",
+"res://源文件/": "orange"
+}
 
 [filesystem]
 
@@ -249,6 +263,12 @@ move_backward={
 
 pen_tablet/driver.windows="auto"
 
+[layer_names]
+
+3d_physics/layer_1="世界"
+3d_physics/layer_2="角色"
+3d_physics/layer_4="命中体"
+
 [physics]
 
 3d/run_on_separate_thread=true
@@ -256,5 +276,7 @@ pen_tablet/driver.windows="auto"
 
 [rendering]
 
+textures/streaming/enabled=true
+textures/streaming/memory_budget_enabled=true
 rendering_device/driver.windows="d3d12"
 lights_and_shadows/use_physical_light_units=true

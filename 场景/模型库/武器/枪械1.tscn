@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://n55jpxxi7w01"]
+
+[ext_resource type="PackedScene" uid="uid://bxtn04btp7adw" path="res://源文件/模型/枪械1.glb" id="1_ouel0"]
+
+[node name="枪械1" unique_id=1875753085 instance=ExtResource("1_ouel0")]

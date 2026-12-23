@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://660rfm8ghd6s"]
+
+[ext_resource type="PackedScene" uid="uid://smsqqaoojq4w" path="res://场景/模型库/角色/女1.tscn" id="1_lu43r"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_15i7p"]
+radius = 0.25
+height = 1.7
+
+[node name="敌_甲" type="CharacterBody3D" unique_id=666101683]
+collision_layer = 2
+collision_mask = 3
+
+[node name="女1" parent="." unique_id=242229492 instance=ExtResource("1_lu43r")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=869556832]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("CapsuleShape3D_15i7p")
+
+[node name="导航代理" type="NavigationAgent3D" parent="." unique_id=122506136]
+unique_name_in_owner = true
+debug_enabled = true
